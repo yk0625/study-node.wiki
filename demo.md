@@ -8,15 +8,6 @@
 - URL: 服务端IP + /o/api/deposit
 - 参数说明:
 
-POST 转入资金
-47.75.218.160:8080/payment/addFundAssets
-m_name 用户名
-currency 币种
-transferNum 划转数量
-apikey apiKey
-signType "MD5"
-timestamp 时间戳
-sign 签名得到的字符串
 **|  参数 | 类型  | 描述  | 举例  |**
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 通过该http://ip/m/apitoken接口获得  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
