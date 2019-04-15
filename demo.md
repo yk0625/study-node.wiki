@@ -43,7 +43,6 @@ b708c5343202b6cf3798cb6e9826
    HTTP请求方式：GET
    URL: 服务端IP + /o/api/checkDeposit?transferNum=0.1&acceptUserID=664395&consumer={consumer}
    参数说明:客户端根据接受的参数判断当前账户是否可划转
-   返回案例:
    请求成功示例：{"state":1,"msg":"success"}
    请求失败示例：{"state":-1,"msg":"PARAMS_ERROR"}
 ```
