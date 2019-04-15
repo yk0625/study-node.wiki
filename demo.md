@@ -1,6 +1,11 @@
 # api充币接口文档
 
 ## 概述
+客户端向服务端调用API接口时，需要先进行安全认证，分为以下几个步骤：
+
+- 客户端将参数以JSON的方式向服务端发送请求
+- 服务端接收到请求，解析参数，进行校验，返回结果
+- 客户端接受返回的结果，判断是否调用成功
 
 ## 客户端发送请求
 
@@ -23,26 +28,19 @@
 ```
 api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=eth&m_name=15531301234&signType=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
-
 2、MD5加密后生成28位签名sign,例如：
-
 ```
 b708c5343202b6cf3798cb6e9826
 ```
-
 3、将上述参数拼接后以JSON的格式发送到服务端，注意：apiSecret不需要传送至服务端，例如：
-
 ```
 {"m_name":"15531301234","currency":"eth","transferNum":"0.1","api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
 ```
 - 请求成功示例
-
 ```
 {"state":1,"msg":"success"}
 ```
-
 - 请求失败示例
-
 ```
 {"state":-1,"msg":"PARAMS_ERROR"}
 ```
