@@ -21,9 +21,9 @@
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 
-``
+```
 api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=eth&m_name=15531301234&signType=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
-``
+```
 
 2、MD5加密后生成28位签名sign,例如：
 
