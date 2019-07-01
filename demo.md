@@ -19,17 +19,17 @@
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | m_name  | string  | 用户名  | 例如： 15531301234  |
-| currency  | string  | 币种  | 例如： eth |
+| currency  | string  | 币种  | 例如： ETH |
 | transferNum  | string  | 划转数量  | 例如：0.1  |
 | tradeID  | string  | 客户端交易ID  | 例如：664395  |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=eth&m_name=15531301234&signType=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=ETH&m_name=15531301234&sign_type=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -37,13 +37,13 @@ b708c5343202b6cf3798cb6e9826
 ```
 3、将上述参数拼接后以JSON的格式发送到服务端，注意：apiSecret不需要传送至服务端，例如：
 ```
-{"m_name":"15531301234","currency":"eth","transferNum":"0.1","tradeID":"664395","api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
+{"m_name":"15531301234","currency":"ETH","transferNum":"0.1","tradeID":"664395","api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
 ```
 4、客户端需提供接口用于检测请求合法性
 ```
    HTTP请求方式：GET
    URL: 服务端IP + /o/api/checkDeposit
-   请求参数:{"acceptUserID": "664395","currency": "eth","signType": "MD5","timestamp": "1536549729","sign": "b708c5343202b6cf3798cb6e9826"}
+   请求参数:{"acceptUserID": "664395","currency": "ETH","sign_type": "MD5","timestamp": "1536549729","sign": "b708c5343202b6cf3798cb6e9826"}
    参数说明:客户端返回账户币种的可用余额
    请求成功示例：{"state":1,"msg":"success","data":"0.5"}
    请求失败示例：{"state":-1,"msg":"PARAMS_ERROR"}
@@ -77,18 +77,18 @@ b708c5343202b6cf3798cb6e9826
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | m_name  | string  | 用户名  | 例如： 15531301234  |
-| currency  | string  | 币种  | 例如： eth |
+| currency  | string  | 币种  | 例如： ETH |
 | transferNum  | string  | 划转数量  | 例如：0.1  |
 | tradeID  | string  | 客户端交易ID  | 例如：664395  |
 | fundPwd  | string  | 资金密码  | 例如：123456  |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=eth&fundPwd=123456&m_name=15531301234&signType=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&currency=ETH&fundPwd=123456&m_name=15531301234&sign_type=MD5&timestamp=1536551836&transferNum=0.1&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -96,13 +96,13 @@ b708c5343202b6cf3798cb6e9826
 ```
 3、将上述参数拼接后以JSON的格式发送到服务端，注意：apiSecret不需要传送至服务端，例如：
 ```
-{"m_name":"15531301234","currency":"eth", "fundPwd":"123456", "transferNum":"0.1","tradeID":"664395","api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
+{"m_name":"15531301234","currency":"ETH", "fundPwd":"123456", "transferNum":"0.1","tradeID":"664395","api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
 ```
 4、客户端需提供接口用于检测请求合法性
 ```
    HTTP请求方式：GET
    URL: 服务端IP + /o/api/checkWithdraw
-   请求参数:{"acceptUserID": "664395","currency": "eth","signType": "MD5","timestamp": "1536549729","sign": "b708c5343202b6cf3798cb6e9826"}
+   请求参数:{"acceptUserID": "664395","currency": "ETH","sign_type": "MD5","timestamp": "1536549729","sign": "b708c5343202b6cf3798cb6e9826"}
    参数说明:客户端返回账户币种的可用余额
    请求成功示例：{"state":1,"msg":"success","data":"0.5"}
    请求失败示例：{"state":-1,"msg":"PARAMS_ERROR"}
@@ -136,14 +136,14 @@ b708c5343202b6cf3798cb6e9826
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | account  | string  | 用户名  | 例如： 15531301234  |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&account=15531301234&signType=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&account=15531301234&sign_type=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -183,14 +183,14 @@ b708c5343202b6cf3798cb6e9826
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | tradeID  | string  | 客户端交易ID  | 例如：664395  |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&tradeID=664395&signType=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&tradeID=664395&sign_type=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -230,14 +230,14 @@ b708c5343202b6cf3798cb6e9826
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | tradeID  | string  | 客户端交易ID  | 例如：664395  |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&tradeID=664395&signType=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&tradeID=664395&sign_type=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -277,15 +277,15 @@ b708c5343202b6cf3798cb6e9826
 | ------------ | ------------ | ------------ | ------------ |
 | api_key  | string  | 保存在客户端，无论何时都请勿向其它人透露  | 例如：13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9  |
 | m_name  | string  | 用户名  | 例如： 15531301234  |
-| currency  | string  | 币种  | 例如： eth |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| currency  | string  | 币种  | 例如： ETH |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&m_name=15531301234&currency=eth&signType=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&m_name=15531301234&currency=ETH&sign_type=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
@@ -293,7 +293,7 @@ b708c5343202b6cf3798cb6e9826
 ```
 3、将上述参数拼接后以JSON的格式发送到服务端，注意：apiSecret不需要传送至服务端，例如：
 ```
-{"m_name":"15531301234", "currency":"eth", "api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
+{"m_name":"15531301234", "currency":"ETH", "api_key":"13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9","sign":"b708c5343202b6cf3798cb6e9826","sign_type":"MD5","timestamp":1536551836}
 ```
 
 ### 服务端返回请求
@@ -327,14 +327,14 @@ b708c5343202b6cf3798cb6e9826
 | m_name  | string  | 用户名  | 例如： 15531301234  |
 | direction  | string  | 方向  | 例如： up , down (不传则查询上下级) |
 | level  | string  | 级别  | 例如： 3 (限制最大5级) |
-| signType  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
+| sign_type  | string  | 使用api_secret对请求参数进行签名的方法，目前支持MD5、HmacSHA256，注意大小写  | 例如：MD5  |
 | timestamp  | string  | 时间戳，精确到秒，请求发送时间不得超过15s，否则无效  | 例如：1536549729  |
 | sign  | string  | 使用上述参数和apiSecret进行签名产生的结果  | 例如：b708c5343202b6cf3798cb6e9826  |
 
 - 生成签名
 1、将上述参数的key根据ASCII码表以升序进行排序，然后以key=value的形式，参数之间用&拼接，使用MD5加密，长度截取前28，例如：
 ```
-api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&m_name=15531301234&direction=up&level=3&signType=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
+api_key=13vc16c3-6e80-4e72-b9ef-fc5b9d8c28a9&m_name=15531301234&direction=up&level=3&sign_type=MD5&timestamp=1536551836&apiSecret=648EBDD301FFE2485D7BEC4B1E1AB0EE
 ```
 2、MD5加密后截取前28位获取签名sign,例如：
 ```
